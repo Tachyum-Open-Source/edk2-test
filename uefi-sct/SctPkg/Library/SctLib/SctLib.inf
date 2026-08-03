@@ -68,6 +68,11 @@
   Riscv64/initplat.c
   Math.c
 
+[sources.TACHYUM]
+  Tachyum/SctLibPlat.h
+  Tachyum/initplat.c
+  Math.c
+
 [sources.ia32]
   ia32/SctLibPlat.h
   ia32/initplat.c

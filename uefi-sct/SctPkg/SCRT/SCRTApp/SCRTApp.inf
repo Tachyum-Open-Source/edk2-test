@@ -44,6 +44,10 @@
   Riscv64/VirtualMemory.c
   Riscv64/GoVirtual.S | GCC
 
+[sources.TACHYUM]
+  Tachyum/VirtualMemory.c
+  Tachyum/GoVirtual.S | GCC
+
 [sources.ia32]
   ia32/VirtualMemory.c
   ia32/GoVirtual.asm | MSFT

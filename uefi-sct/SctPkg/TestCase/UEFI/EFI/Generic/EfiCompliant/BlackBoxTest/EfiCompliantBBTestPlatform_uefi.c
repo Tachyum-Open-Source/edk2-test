@@ -440,7 +440,7 @@ Routine Description:
   EFI_FILE                            *Root;
   EFI_FILE                            *OldFile;
   CONFIG_ERROR_DATA                   *ErrorData;
-  UINT8                               Index;
+  UINT32                               Index;
   BOOLEAN                             GenConfigINI;
   CHAR16                              String[MAX_LENGTH];
   CHAR16                              *FilePath;

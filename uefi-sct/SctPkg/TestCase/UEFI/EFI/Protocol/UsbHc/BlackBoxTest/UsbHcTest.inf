@@ -59,6 +59,9 @@
 [sources.RISCV64]
   Riscv64/TimerInterrupt.c
 
+[sources.TACHYUM]
+  Tachyum/TimerInterrupt.c
+
 [Packages]
   MdePkg/MdePkg.dec
   SctPkg/SctPkg.dec

@@ -27,6 +27,15 @@ Abstract:
 #include "SctLib.h"
 #include "MemoryAllocationServicesBBTestMain.h"
 
+void* __attribute__((optimize("O0"))) memcpy(void* dest, const void* src, unsigned long n)
+{
+  unsigned char* str1b = (unsigned char*)dest;
+  unsigned char* str2b = (unsigned char*)src;
+  for (int i=0; i<n; i++)
+    str1b[i] = str2b[i];
+  return dest;
+}
+
 UINT8                                *MemoryMap = NULL;
 UINTN                                MemoryMapSizeNeeded = 0;
 

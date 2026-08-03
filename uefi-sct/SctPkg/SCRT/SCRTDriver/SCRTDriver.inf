@@ -75,6 +75,11 @@
   Riscv64/Dump.c
   Riscv64/Debug.c
 
+[sources.TACHYUM]
+  Tachyum/Io.c
+  Tachyum/Dump.c
+  Tachyum/Debug.c
+
 [sources.common]
   Guid.h
   Guid.c

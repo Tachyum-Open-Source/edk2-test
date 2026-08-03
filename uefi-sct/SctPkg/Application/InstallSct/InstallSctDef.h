@@ -36,6 +36,9 @@
 #elif defined(EFIRISCV64)
   #define INSTALL_SCT_PLATFORM_SHORT_NAME   L"riscv64"
   #define INSTALL_SCT_PLATFORM_NAME         L"RISCV64"
+#elif defined(EFITACHYUM)
+  #define INSTALL_SCT_PLATFORM_SHORT_NAME   L"tachyum"
+  #define INSTALL_SCT_PLATFORM_NAME         L"TACHYUM"
 #else
   #error "Architecture not supported"
 #endif
