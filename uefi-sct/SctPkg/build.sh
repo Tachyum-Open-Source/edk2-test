@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 #  Copyright 2006 - 2015 Unified EFI, Inc.<BR>
 #  Copyright (c) 2011 - 2020, ARM Ltd. All rights reserved.<BR>
@@ -55,6 +55,12 @@ function set_cross_compile
 	        TEMP_CROSS_COMPILE="$CROSS_COMPILE_64"
 	    else
 	        TEMP_CROSS_COMPILE=riscv64-unknown-elf-
+	    fi
+	elif [ "$SCT_TARGET_ARCH" == "TACHYUM" ]; then
+	    if [ X"$CROSS_COMPILE_64" != X"" ]; then
+	        TEMP_CROSS_COMPILE="$CROSS_COMPILE_64"
+	    else
+	        TEMP_CROSS_COMPILE=tachy-
 	    fi
 	else
 	    echo "Unsupported target architecture '$SCT_TARGET_ARCH'!" >&2
@@ -136,6 +142,7 @@ do
 done
 
 export EFI_SOURCE=`pwd`
+export SCT_BUILDDIR=$EFI_SOURCE/Build
 
 # check if the last command was successful
 status=$?
@@ -150,7 +157,7 @@ SCT_TARGET_ARCH=${1}
 # Pick a default tool type for a given OS
 #
 case `uname` in
-   Linux*)
+   Linux*|FreeBSD)
 	case ${2} in
 		RVCT | rvct)
 			TARGET_TOOLS=RVCTLINUX
@@ -217,7 +224,17 @@ fi
 if [ -z "${WORKSPACE:-}" ]; then
 	echo Initializing workspace
 	export WORKSPACE=$PWD
-	export PACKAGES_PATH=$WORKSPACE/edk2:$WORKSPACE/SctPkg
+
+	if [ -d "$WORKSPACE/SctPkg" ]; then
+		export SCT_ROOT=$WORKSPACE
+	elif [ -d "$WORKSPACE/edk2-test/uefi-sct/SctPkg" ]; then
+		export SCT_ROOT=$WORKSPACE/edk2-test/uefi-sct/
+		export SCT_BUILDDIR=${SCT_ROOT}/Build
+	else
+		echo "Cannot find SctPkg in workspace"
+		exit 1
+	fi
+	export PACKAGES_PATH=$WORKSPACE/edk2:${SCT_ROOT}/SctPkg
 	# We do not pass BuildArmSct.sh arguments to edksetup.sh
 	while (( "$#" )); do
 		shift
@@ -246,7 +263,7 @@ rm -f $EDK_TOOLS_PATH/Source/C/bin/GenBin
 
 # build the GenBin if it doesn't yet exist
 echo Building GenBin
-make -C SctPkg/Tools/Source/GenBin
+make -C ${SCT_ROOT}/SctPkg/Tools/Source/GenBin
 status=$?
 if test $status -ne 0
 then
@@ -264,9 +281,11 @@ cp $EDK_TOOLS_PATH/Source/C/bin/GenBin $DEST_DIR/GenBin
 # Build the packages needed for the SCT
 # Set $DSC_EXTRA to any extra packages needed for the build
 #
+
+export WORKSPACE=${SCT_ROOT}
 for DSC in SctPkg/UEFI/UEFI_SCT.dsc SctPkg/UEFI/IHV_SCT.dsc $DSC_EXTRA
 do
-	build -p $DSC -a $SCT_TARGET_ARCH -t $TARGET_TOOLS -b $SCT_BUILD $@
+ 	build -p $DSC -a $SCT_TARGET_ARCH -t $TARGET_TOOLS -b $SCT_BUILD $@
 	# Check if there is any error
 	status=$?
 	if test $status -ne 0
@@ -291,7 +310,7 @@ done
 #
 # Change directory to Build directory
 #
-cd Build/UefiSct/${SCT_BUILD}_${TARGET_TOOLS}
+cd ${SCT_ROOT}/Build/UefiSct/${SCT_BUILD}_${TARGET_TOOLS}
 pwd
 
 #
@@ -305,7 +324,7 @@ then
   echo Could not generate UEFI SCT binary
   exit -1
 else
-echo The SCT binary "SctPackage${SCT_TARGET_ARCH}" is located at "$EFI_SOURCE/Build/UefiSct/${SCT_BUILD}_${TARGET_TOOLS}"
+echo The SCT binary "SctPackage${SCT_TARGET_ARCH}" is located at "${SCT_BUILDDIR}/UefiSct/${SCT_BUILD}_${TARGET_TOOLS}"
 fi
 
 cd ../../../
@@ -321,5 +340,5 @@ then
   echo Could not generate IHV SCT binary
   exit -1
 else
-echo The IHV binary "SctPackage${SCT_TARGET_ARCH}" is located at "$EFI_SOURCE/Build/IhvSct/${SCT_BUILD}_${TARGET_TOOLS}"
+echo The IHV binary "SctPackage${SCT_TARGET_ARCH}" is located at "${SCT_BUILDDIR}/IhvSct/${SCT_BUILD}_${TARGET_TOOLS}"
 fi

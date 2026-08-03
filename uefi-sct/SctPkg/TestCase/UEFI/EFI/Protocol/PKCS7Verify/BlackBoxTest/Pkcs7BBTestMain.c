@@ -28,6 +28,16 @@ Abstract:
 #include "Pkcs7BBTestMain.h"
 
 
+void* __attribute__((optimize("O0"))) memcpy(void* dest, const void* src, unsigned long n)
+{
+  unsigned char* str1b = (unsigned char*)dest;
+  unsigned char* str2b = (unsigned char*)src;
+  for (int i=0; i<n; i++)
+    str1b[i] = str2b[i];
+  return dest;
+}
+
+
 #define EFI_PKCS7_VERIFY_TEST_GUID \
   { 0x47889fb2, 0xd671, 0x4fab, {0xa0, 0xca, 0xdf, 0xe, 0x44, 0xdf, 0x70, 0xd6 }}
 

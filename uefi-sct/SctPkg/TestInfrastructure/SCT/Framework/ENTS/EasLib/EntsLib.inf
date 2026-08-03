@@ -71,6 +71,10 @@
   Riscv64/EntsLibPlat.h
   Riscv64/InitPlat.c
 
+[sources.TACHYUM]
+  Tachyum/EntsLibPlat.h
+  Tachyum/InitPlat.c
+
 [Packages]
   MdePkg/MdePkg.dec
   SctPkg/SctPkg.dec

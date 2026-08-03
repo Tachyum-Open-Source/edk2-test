@@ -73,6 +73,11 @@
   Riscv64/DebugSupportBBTestExceptionCallbackFunction.c
   Riscv64/DebugSupportBBTestCacheFunction.c
 
+[sources.TACHYUM]
+  Tachyum/PlatformIsa.c
+  Tachyum/DebugSupportBBTestExceptionCallbackFunction.c
+  Tachyum/DebugSupportBBTestCacheFunction.c
+
 [Packages]
   SctPkg/SctPkg.dec
   SctPkg/UEFI/UEFI.dec
